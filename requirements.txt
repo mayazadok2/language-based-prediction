@@ -1,0 +1,16 @@
+numpy==2.4.0
+pandas==2.3.3
+torch==2.9.1
+transformers @ git+https://github.com/huggingface/transformers.git@e8ea728a3eeeb903e77c7d1bd29267c80a1be71f
+scikit-learn==1.8.0
+umap-learn==0.5.12
+sentence-transformers==5.3.0
+sentencepiece==0.2.1
+accelerate==1.12.0
+mamba-ssm==2.3.2.post1
+scipy==1.16.3
+matplotlib==3.10.8
+python-docx==1.2.0
+wordfreq==3.1.1
+pylangacq==0.23.0
+openpyxl==3.1.5

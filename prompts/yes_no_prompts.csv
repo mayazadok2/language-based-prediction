@@ -1,0 +1,51 @@
+variable,prompt
+short_sentences,"Does the speaker primarily use short, independent clauses with minimal subordination or conjunctions? Responses should favor simple sentence structures (e.g., 'The boy is in the cookie jar. The mother spilled the water. The window is open.') over complex or compound sentences with multiple dependent clauses (e.g., 'The young fellow is standing on a stool which is getting ready to fall while he's handing the top of the cookie jar.'). Please answer 'yes' or 'no' only, no explanations."
+tom_mother,"You are ananlysing a transcription of the ""Cookie Theft"" task, where participants were presented with the picture from Boston Diagnostic Aphasia Examination (BDAE) and were asked to describe it. Their responses were recorded, then transcribed from voice to text. Transcripts may include repetitions and incomplete words or sentences. Please state: 
+Does the speaker use Theory of Mind (ToM) when describing one of the *mother*? This includes projecting mood, mental state, intentions, or subjective interpretations of her actions (e.g., assuming she is absent-minded, inattentive, unconcerned about her children, or responsible for the mess). ToM includes descriptions implying the mother is thinking about or focusing on something specific (e.g., ""she is looking outside,"" ""she is unaware of the water"") rather than purely describing physical actions indisputibly portrayed in the picture. ToM applied to the girl does not count. If 'she' or 'her' is used, determine from context whether it refers to the mother or the girl.
+Please answer “yes” or “no” only, no explanations."
+tom_boy,"You are ananlysing a transcription of the ""Cookie Theft"" task, where participants were presented with the picture from Boston Diagnostic Aphasia Examination (BDAE) and were asked to describe it. Their responses were recorded, then transcribed from voice to text. Transcripts may include repetitions and incomplete words or sentences. Please state: 
+Does the speaker use Theory of Mind (ToM) when describing *the boy*? This includes projecting mood, mental state, intentions, or subjective interpretations of his actions, for example: 
+- Assuming his mood or intentions (e.g., ""poor boy"", ""he's generous"")
+- Subjective interpretations of his actions (e.g., assuming he is stealing, meaning it's forbidden)
+- Inferring readiness or preparation to act (e.g., ""he's about to give her a cookie"")
+- Plural references that apply ToM to both children (""they are stealing"")
+
+Does not qualify:
+- Objective, indisputable descriptions of the boy's actions (e.g., ""taking/reaching for a cookie"")
+- Speculations about future occurrences (e.g., ""he is about to fall"") that do not involve intent or mental states.
+
+Please answer “yes” or “no” only, no explanations.
+"
+tom_girl,"You are ananlysing a transcription of the ""Cookie Theft"" task, where participants were presented with the picture from Boston Diagnostic Aphasia Examination (BDAE) and were asked to describe it. Their responses were recorded, then transcribed from voice to text. Transcripts may include repetitions and incomplete words or sentences. Please state: 
+Does the speaker use Theory of Mind (ToM) when describing the *girl*? This includes projecting mood, mental state, intentions, or subjective interpretations of her actions (e.g., assuming she is happy, sneaky, has a certain motivation, is saying something). It also qualifies if ToM is applied to both kids in plural (""they are stealing""). 
+Does not qualify: ToM applied to the mother. If 'she' or 'her' is used, determine from context whether it refers to the mother or the girl.
+Please answer “yes” or “no” only, no explanations."
+probable_speculation,"You are ananlysing a transcription of the ""Cookie Theft"" task, where participants were presented with the picture from Boston Diagnostic Aphasia Examination (BDAE) and were asked to describe it. Their responses were recorded, then transcribed from voice to text. Transcripts may include repetitions and incomplete words or sentences. Please state: 
+Does the speaker describe something that is not explicitly visible in the picture but is a reasonable interpretation based on the scene?
+Answer ""yes"" if the speaker makes an assumption that cannot be directly proven or disproven but makes sense in context (e.g., ""it's a nice day outside"" because the window is open and people are in short sleeves, or ""the husband is at work"" in a family setting).
+Answer ""no"" if: (1) the text is strictly based on what is visible in the image, without adding interpretations beyond the scene, (2) the text is completely unclear, (3) the inference is completely nonsensical 
+Respond with ""yes"" or ""no"" only. No explanation.
+"
+improbable_interpretation,"Does the text include an improbable or clearly unsupported interpretation of the Cookie Theft picture?
+Return """"yes"""" if the participant introduces an object, event, action, or consequence that cannot reasonably be inferred from the scene. Do not count reasonable inferences, minor inaccuracies, or plausible interpretations. 
+
+Examples: 
+- ""The stool is about to tip over."" -> No. This is a probable interpretation. A direct, physically obvious inference from the boy standing on it.
+- ""He's going to fall and break his arm."" -> No. The fall and its consequences are reasonable inferences. 
+- ""The father is going to punish him when he gets home."" -> No. The father is not at home and his children are doing something wrong, so it makes sense he will be angry.  
+- ""The mother looks tired."" -> No. A mother could be tired dealing with all of this mess so it's a probable interpretation. 
+- ""Their babysitter is washing dishes."" -> Yes. It is not plausible that the lady is a babysitter, she is probably their mother.  
+
+Return """"yes"""" or """"no"""" only, with no explanation.
+
+
+"
+empathy,"You are ananlysing a transcription of the ""Cookie Theft"" task, where participants were presented with the picture from Boston Diagnostic Aphasia Examination (BDAE) and were asked to describe it. Their responses were recorded, then transcribed from voice to text. Transcripts may include repetitions and incomplete words or sentences. Please state: 
+Does the speaker use words to communicate *empathy* toward the characters in the picture? Answer 'yes' if the text includes ANY explicit expressions of emotional concern, sympathy, or understanding (e.g., 'poor mama,' 'that must hurt,' 'she looks worried,' or 'the kids are nicely dressed'). Only direct emotional expressions count! Does not count: descriptive statements (e.g., 'the boy is going to fall and hurt himself'). 
+Please answer “yes” or “no” only, no explanations.
+"
+criticise_characters,"Does the speaker explicitly criticize the characters in the scene? (e.g., ""she is irresponsible"", ""I would spank that girl"", ""they are reckless""). Criticism includes negative judgment or disapproval directed at what the characters are doing, how they are behaving, or the choices they are making (e.g., ""that looks dangerous!""). Does not qualify: general frustration towards the task itself (""this is stupid"", ""can I leave now"" etc.) please answer 'yes' or 'no' only, no explanations."
+lightheartedness,"Does the speaker explicitly convey humor or lightheartedness through their tone or choice of words? This includes the speaker laughing, joking, playful expressions (e.g., ""gee whiz"", ""oh boy"", ""golly"", ""oh goody""), or an amused tone. The description of a chaotic or absurd scene does not qualify unless the speaker’s words or manner explicitly suggest they find it humorous or lighthearted. please answer with ""yes"" or ""no"" only, no explanation.
+"
+sad_depressed_despaired,"Does the speaker sound depressed, sad or despaired? please answer with ""yes"" or ""no"" only, no explanation."
+irritability,"Does the speaker show indisputable irritation? please answer with ""yes"" or ""no"" only, no explanation."

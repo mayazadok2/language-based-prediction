@@ -1,0 +1,101 @@
+variable,prompt
+ciu_boy,"Your task is to determine whether the participant mentions *the boy* in the picture description.
+ Count this as positive if the participant clearly refers to the boy, including through synonyms (e.g. ""son"", ""brother"") when it clearly refers to the boy.
+ Do not count it if the reference is incorrect, too ambiguous to determine that the boy is being described, or inferred only from context without being expressed (e.g., “he”, “the children”).
+ Please answer with ""yes"" or ""no"" only, no explanation."
+ciu_girl,"Your task is to determine whether the participant mentions *the girl* in the picture description.
+ Count this as positive if the participant clearly refers to the girl, including through synonyms (e.g., ""daughter"", ""sister"") when it clearly refers to the girl.
+ Do not count it if the reference is incorrect, too ambiguous to determine that the girl is being described, or inferred only from context without being expressed (e.g., “she”, “the children”).
+ Grammatical errors, disfluencies, or incomplete wording should not prevent identification if the intended meaning is clear.
+ Please answer with ""yes"" or ""no"" only, no explanation."
+woman,"Your task is to determine whether the participant mentions *the woman* in the picture description.
+ Count this as positive if the participant clearly refers to the woman, including descriptions such as ""mother"", ""mom"" or ""lady"".
+ Do not count it if the reference is incorrect, too ambiguous to determine that the girl is being described, or inferred only from context without being expressed (e.g., “she”).
+ Grammatical errors, disfluencies, or incomplete wording should not prevent identification if the intended meaning is clear.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+ciu_kitchen,"Your task is to determine whether the participant identifies the depicted indoor setting as a *kitchen*.
+ Count this as positive if the participant explicitly states or clearly conveys that the scene takes place in a kitchen.
+ Do not count this merely because the participant mentions kitchen-related objects such as a sink, dishes, or cupboards. The kitchen setting itself must be expressed.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+ciu_exterior_area_visible_through_the_window,"Your task is to determine whether the participant mentions the *exterior area visible through the window*.
+ Count this as positive if the participant refers to something outside or to the outdoor scene visible through the window, such as the yard, garden, outside area, path, trees, or another clearly exterior element.
+ Do not count merely mentioning the window. The participant must convey information about the exterior area or something visible outside.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+cookie,"Your task is to determine whether the participant mentions a *cookie* or cookies.
+ Count this as positive if cookies are clearly referred to, regardless of singular/plural wording or minor naming variation that clearly conveys a cookie. Count “cookie jar” as positive.
+ Do not count food that is described as something clearly different, or an ambiguous reference such as ""something"" unless its referent as a cookie is unambiguous.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+jar,"Your task is to determine whether the participant mentions the *cookie jar*.
+ Count this as positive if the participant clearly refers to the jar or container holding the cookies, including descriptions such as ""cookie jar"", ""box"" or ""container"" when the referent is clear.
+ Do not count merely mentioning cookies or the cupboard without mentioning the container.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+stool,"Your task is to determine whether the participant mentions the *stool* on which the boy is standing.
+ Count this as positive if the participant refers to the stool or clearly identifies it using a closely related description such as a small chair or step stool.
+ Do not count furniture that is clearly identified as something unrelated, or infer the stool solely because the participant says that the boy is reaching for cookies.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+sink,"Your task is to determine whether the participant mentions the *sink*.
+ Count this CIU as positive if the sink is explicitly mentioned or clearly described using an equivalent term.
+ Do not infer the sink solely from references to water, dishes, washing, or overflowing.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+plate,"Your task is to determine whether the participant mentions a *plate*.
+ Count this as positive if the participant clearly refers to a single plate or dish. Typically it will be mentioned in the context of the mother holding that plate.
+ Do not automatically count this from a general reference to ""dishes"" in the sink or on the counter.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+dishcloth,"Your task is to determine whether the participant mentions the *dishcloth*.
+ Count this as positive if the participant clearly refers to the cloth, towel, dish towel, or similar item that the woman holds or used for drying.
+ Do not count unrelated clothing or fabric, and do not infer a dishcloth solely because the woman is described as drying dishes.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+water,"Your task is to determine whether the participant mentions *water*.
+ Count this as positive if water is explicitly mentioned.
+ Do not infer water solely from the presence of a sink, a sink overflowing, or from washing dishes if no water or liquid is actually expressed.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+window,"Your task is to determine whether the participant mentions the *window*.
+ Count this as positive if the window is explicitly mentioned or clearly referred to.
+ Do not count the solely because the participant describes something outside unless they also clearly refer to the window itself.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+cupboard,"Your task is to determine whether the participant mentions the *cupboard*.
+ Count this as positive if the participant clearly refers to the cupboard, cabinet, or equivalent storage structure from which the cookies are being taken.
+ Do not infer the cupboard solely from the presence of the cookie jar or the boy reaching upward.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+dishes,"Your task is to determine whether the participant mentions *dishes*.
+ Count this as positive if the participant uses a general reference to dishes, dishware, crockery, or multiple items being washed, dried or lay in the sink or on the counter.
+ A specific mention of a single plate should not automatically count as the broader ""dishes"" unless the participant also conveys the presence of dishes more generally.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+curtains,"Your task is to determine whether the participant mentions the *curtains*.
+ Count this CIU as positive if the curtains are explicitly mentioned or clearly described using an equivalent term such as drapes.
+ Do not infer curtains merely from mentioning the window.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+boy_taking_or_stealing,"Your task is to determine whether the participant conveys that the *boy is taking or stealing*.
+ Count this as positive when the participant clearly describes the boy's action directed toward obtaining the cookies, including wording such as ""taking cookies"", ""stealing cookies"", ""getting cookies"", ""reaching up to take something from the jar"" or an equivalent description.
+ The exact verb is not important as long as the intended action is recognizable. What is taken is also not important.
+ Do not count merely mentioning the boy and cookies without expressing an action connecting them.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+boy_or_stool_falling,"Your task is to determine whether the participant conveys that the *boy or the stool falling*.
+ Count this as positive if the participant clearly describes either the boy or the stool as falling, tipping over, unstable, losing balance, or being in imminent danger of falling.
+ Statements such as ""he's going to fall"" or ""the stool is tipping"" should count.
+ Do not count merely mentioning that the boy is standing on the stool without conveying falling or instability.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+woman_drying_or_washing_dishes_plate,"Your task is to determine whether the participant conveys that the *woman is drying or washing dishes/plate*.
+ Count this as positive if the woman is described as washing, drying, wiping, or otherwise cleaning a plate or dishes.
+ Allow paraphrases and grammatical inaccuracies when the intended action is clear.
+ Do not count merely mentioning the woman, dishes, holding, sink, or dishcloth without expressing the woman's action.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+water_overflowing_or_spilling,"Your task is to determine whether the participant conveys that *water overflowing or spilling*.
+ Count this as positive if the participant describes water overflowing, spilling, running out of the sink, or an equivalent event.
+ Do not count merely mentioning water in the sink or a running faucet unless overflow or spilling is conveyed.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+action_performed_by_the_girl,"Your task is to determine whether the participant describes an *action performed by the girl*.
+ Count this as positive if the participant clearly describes the girl doing something, such as reaching for, receiving, asking for, taking, or interacting with the cookies or the boy.
+ The precise action does not need to match a predefined verb; any recognizable action attributed to the girl should count.
+ Do not count merely mentioning the girl without describing something she is doing.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+woman_unconcerned_by_the_overflowing,"Your task is to determine whether the participant conveys that the *woman is unconcerned by the overflowing water*.
+ Count this as positive if the participant explicitly or clearly conveys that the woman does not notice, does not care about, ignores, is anaware about, or is otherwise not reacting to the overflowing water.
+ The participant does not need to use the word ""unconcerned""; equivalent semantic descriptions should count.
+ Do not infer this merely because the woman is described as washing or drying dishes while water is overflowing. There must be some expressed indication that she is unaware of, ignoring, or unconcerned by the overflow.
+ Please answer with ""yes"" or ""no"" only, no explanation"
+woman_indifferent_to_children,"Your task is to determine whether the participant conveys that the *woman is indifferent to children*.
+ Count this as positive if the participant explicitly or clearly conveys that the woman does not notice, does not care about, ignores, is unconcerned about, or is not paying attention to the children or their actions.
+ The participant does not need to use the word ""indifferent""; equivalent semantic descriptions should count.
+ Do not infer this merely because the woman is occupied with washing or drying dishes while the children are acting. There must be some expressed indication that she is unaware of, ignoring, or unconcerned about the children.
+ Please answer with ""yes"" or ""no"" only, no explanation"

@@ -1,0 +1,21 @@
+# Private: paths to the data and to the cluster. Never committed.
+/data_paths.py
+/private/
+
+# Everything the code writes
+/outputs/
+/runs/
+/cache/
+/work/
+*.npy
+*.npz
+*.pkl
+*.xlsx
+*.zip
+*.cha
+*.docx
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
