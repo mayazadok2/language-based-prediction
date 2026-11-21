@@ -1,14 +1,17 @@
 # language-based-prediction
 
 Code for *LLM Representations Rival Traditional Predictors and Enhance Multimodal
-Prediction of APOE4 and Aβ-Burden*. It reproduces every table and figure of the
+Prediction of APOE4 and Aβ-Burden*, available at:
+https://www.medrxiv.org/content/10.64898/2026.11.09.26367620v2
+
+This code reproduces every table and figure of the
 manuscript and its Supplementary Information from the IRAP (Hebrew) and WRAP
 (English) Cookie Theft transcripts, cognitive test scores, APOE genotypes and
 amyloid PET.
 
 No data are included. WRAP data can be requested at
 https://wrap.wisc.edu/data-requests-2/; IRAP data are available on request from
-the study's principal investigator.
+the study's principal investigator (RRS).
 
 ## Setup
 
