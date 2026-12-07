@@ -15,10 +15,15 @@ split, on the training rows only:
 Selection is on the positive class's F1. Each split is one job; its result is
 cached under ``fold_cache/`` so an interrupted run resumes where it stopped.
 
+``--phase demographics`` is the demographics-only reference of Table 5: on the
+same rows and splits, an L1 logistic regression (C = 1, no tuning) on age, sex
+and years of education, standardized within each training set.
+
 Usage::
 
     python -m src.model.pipeline --cohort irap --run main_irap
     python -m src.model.pipeline --cohort wrap --run top_down_wrap --phase top_down
+    python -m src.model.pipeline --cohort irap --run demographics_irap --phase demographics
 """
 import os
 
@@ -40,8 +45,10 @@ from pathlib import Path  # noqa: E402
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from sklearn.linear_model import LogisticRegression  # noqa: E402
 from sklearn.metrics import f1_score  # noqa: E402
 from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold  # noqa: E402
+from sklearn.preprocessing import StandardScaler  # noqa: E402
 
 from src import labels  # noqa: E402
 from src.model import engine  # noqa: E402
@@ -487,6 +494,54 @@ def _build_task_valid_df(df, task, pib_max_gap_years):
     return valid_df, valid_mask
 
 
+# --- Demographics-only reference (Table 5) -------------------------------------------------
+#: The predictors: age, sex (female = 1) and years of education.
+DEMOGRAPHIC_COLS = ["info06_age", "info04_sex", "occup01_edu"]
+#: Inverse regularization strength, fixed at scikit-learn's default.
+DEMOGRAPHICS_C = 1.0
+DEMOGRAPHICS_SEED = 42
+
+
+def _demographic_matrix(valid_df):
+    sex = valid_df["info04_sex"].map({1: 0, 2: 1})
+    X = pd.DataFrame({"info06_age": pd.to_numeric(valid_df["info06_age"], errors="coerce"),
+                      "info04_sex": sex,
+                      "occup01_edu": pd.to_numeric(valid_df["occup01_edu"], errors="coerce")})
+    if X.isna().any(axis=None):
+        raise SystemExit(f"{int(X.isna().any(axis=1).sum())} rows miss a demographic predictor")
+    return X[DEMOGRAPHIC_COLS].to_numpy(dtype=float)
+
+
+def run_demographics(df, args, out_dir):
+    """L1 logistic regression on the demographics alone, over the same splits as the
+    models; predictions go to ``demographics_predictions.csv``."""
+    group_col = COHORTS[args.cohort]["group_col"]
+    writer = _PredictionWriter(out_dir / labels.PREDICTIONS.format(phase="demographics"), [])
+    config = f"l1_logreg_C={DEMOGRAPHICS_C:g}"
+    for task in args.tasks:
+        valid_df, _ = _build_task_valid_df(df, task, args.pib_max_gap_years)
+        splits = _stratified_group_shuffle_splits(
+            valid_df["_target"].values, valid_df[group_col].values,
+            args.n_repeats, args.test_size, args.mccv_seed)
+        X, y = _demographic_matrix(valid_df), valid_df["_target"].to_numpy(dtype=int)
+        for fold_id, (tr, te) in enumerate(splits):
+            if fold_id < args.fold_start:
+                continue
+            scaler = StandardScaler().fit(X[tr])
+            est = LogisticRegression(penalty="l1", solver="liblinear", C=DEMOGRAPHICS_C,
+                                     max_iter=1000, random_state=DEMOGRAPHICS_SEED)
+            est.fit(scaler.transform(X[tr]), y[tr])
+            prob = est.predict_proba(scaler.transform(X[te]))[:, 1]
+            test = valid_df.iloc[te]
+            writer.write(task, [
+                {"fold_id": fold_id, "record_id": rid, "obs_id": int(oid), "y_true": int(yt),
+                 "final_pred": int(p >= 0.5), "final_prob": float(p), "final_config": config}
+                for rid, oid, yt, p in zip(test[group_col], test["_obs_id"], y[te], prob)])
+        logger.info("demographics | %s: %d rows, %d splits", task, len(valid_df),
+                    len(splits) - args.fold_start)
+    writer.close()
+
+
 # --- Running the splits -----------------------------------------------------------------------
 def _run_folds(jobs, worker, workers, context):
     """Run *jobs*, yielding (fold_id, result) as each finishes; failures are logged."""
@@ -632,9 +687,11 @@ def build_parser():
         prog="python -m src.model.pipeline", description=__doc__.split("\n\n")[0],
         formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     p.add_argument("--cohort", required=True, choices=list(COHORTS))
-    p.add_argument("--phase", default="all", choices=["all", "embedding", "cognitive", "top_down"],
+    p.add_argument("--phase", default="all", choices=["all", "embedding", "cognitive", "top_down", "demographics"],
                    help="all = embedding + cognitive. top_down fits the top-down features "
-                        "(data_paths.TOP_DOWN_FEATURES) in place of the cognitive scores.")
+                        "(data_paths.TOP_DOWN_FEATURES) in place of the cognitive scores. "
+                        "demographics: L1 logistic regression on age, sex and education "
+                        "(the reference of Table 5).")
     p.add_argument("--cog_battery", default="native", choices=["native", "harmonized"],
                    help="Cognitive feature sets: the cohort's own, or the 10 tests both "
                         "cohorts share and their mean.")
@@ -717,6 +774,8 @@ def main(argv=None):
     if args.phase == "top_down":
         df, cols = merge_feature_file(df, P.TOP_DOWN_FEATURES[args.cohort], args.cohort)
         run_phase("top_down", df, args, out_dir, {"top_down": cols})
+    if args.phase == "demographics":
+        run_demographics(df, args, out_dir)
     logger.info("Done: %s", out_dir)
 
 

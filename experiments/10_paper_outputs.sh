@@ -2,7 +2,7 @@
 # Experiment 10: every table and figure of the paper, from the runs of experiments
 # 05-09 and the human and LLM annotations (Supplementary Table 11).
 #
-# Writes: data_paths.PAPER_DIR -- tables.docx (Tables 1-4, Figures 1-2),
+# Writes: data_paths.PAPER_DIR -- tables.docx (Tables 1-5, Figures 1-2),
 #         supplementary.docx (Supplementary Tables 1-16, Figures 1-3), one CSV per
 #         table and figure, the figure PNGs and SOURCES.txt.
 #

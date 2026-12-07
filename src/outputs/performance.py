@@ -8,6 +8,9 @@ Columns: Class-size prior (positive with the joined sample's positive share),
 Cog, Emb, Top-down, and Any positive (positive when any of the three models
 is). The AUCs rank each model by its probability, Any positive by the maximum
 of the three, and Class-size prior by its own 0/1 draws.
+
+Table 5's one column, the demographics-only L1 logistic regression, is scored on
+the same joined sample as Table 4 (its run covers every row the models scored).
 """
 from dataclasses import dataclass
 
@@ -18,6 +21,7 @@ from src.outputs import sources
 from src.outputs import stats as st
 
 RANDOM, ANY = "Class-size prior", "Any positive"
+DEMOGRAPHICS = "Demographics-Based Logistic Regression"
 MODELS = (COG_SHORT, EMB_SHORT, TOP_DOWN_SHORT)
 METRIC_NAMES = {"f1": "F1", "precision": "Precision", "recall": "Recall",
                 "auc_roc": "ROC-AUC", "auc_pr": "PR-AUC"}
@@ -59,15 +63,18 @@ def model_frames(models: Models, task: str) -> list[pd.DataFrame]:
 
 def task_scores(cohort: str, task: str, models: Models, columns: tuple, metric: str) -> dict:
     """{column: per-split scores} on the joined sample."""
-    merged = st.join_predictions(model_frames(models, task))
+    frames = model_frames(models, task)
+    if DEMOGRAPHICS in columns:
+        frames.append(sources.predictions(f"demographics_{cohort}", "demographics", task))
+    merged = st.join_predictions(frames)
     preds = dict(zip(MODELS, ("pred_0", "pred_1", "pred_2")))
     probs = dict(zip(MODELS, ("prob_0", "prob_1", "prob_2")))
     merged["pred_any"] = (merged[list(preds.values())].astype(int) == 1).any(axis=1).astype(int)
     merged["prob_any"] = merged[list(probs.values())].max(axis=1)
     merged["pred_random"] = st.random_prior(merged, cohort, task)
     merged["prob_random"] = merged["pred_random"].astype(float)
-    preds.update({ANY: "pred_any", RANDOM: "pred_random"})
-    probs.update({ANY: "prob_any", RANDOM: "prob_random"})
+    preds.update({ANY: "pred_any", RANDOM: "pred_random", DEMOGRAPHICS: "pred_3"})
+    probs.update({ANY: "prob_any", RANDOM: "prob_random", DEMOGRAPHICS: "prob_3"})
     out = {}
     for col in columns:
         if metric.startswith("auc"):

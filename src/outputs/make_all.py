@@ -2,7 +2,7 @@
 
     python -m src.outputs.make_all [--runs_dir DIR] [--out_dir DIR]
 
-Writes to the output directory: tables.docx (Tables 1-4, Figures 1-2),
+Writes to the output directory: tables.docx (Tables 1-5, Figures 1-2),
 supplementary.docx (Supplementary Tables 1-16 and Figures 1-3), one CSV per
 table and figure at full precision, the figures as PNG, and SOURCES.txt
 naming every run and input file read.
@@ -209,7 +209,7 @@ def build(out: Path) -> None:
         csv(pd.concat([rows.assign(task=t) for t, rows in per_task[c]]),
             f"supplementary_table_{i + 1}")
 
-    print("Tables 2-4, Figure 1")
+    print("Tables 2-5, Figure 1")
     t2, t2_tests = pf.table(main, THREE)
     csv(t2, "table2"), csv(t2_tests, "supplementary_table_6")
     t3 = csv(agreement.n_correct_table(main), "table3")
@@ -217,6 +217,8 @@ def build(out: Path) -> None:
     agreement.draw_disagreements(f1, out / "figure1.png")
     t4, t4_tests = pf.table(main, ALL_FIVE)
     csv(t4, "table4"), csv(t4_tests, "supplementary_table_9")
+    t5, _ = pf.table(main, (pf.DEMOGRAPHICS,))
+    csv(t5, "table5")
 
     print("Figure 2, Supplementary Table 10")
     f2, f2_tests = regional.table()
@@ -267,6 +269,8 @@ def build(out: Path) -> None:
     D.figure(doc, out / "figure1.png")
     D.page(doc, "Table 4")
     D.score_table(doc, t4, t4_tests, ALL_FIVE, cuts)
+    D.page(doc, "Table 5")
+    D.score_table(doc, t5, t5.iloc[:0], (pf.DEMOGRAPHICS,), cuts)
     D.landscape_page(doc, "Figure 2")
     D.figure(doc, out / "figure2.png", width=D.LANDSCAPE_WIDTH)
     doc.save(out / "tables.docx")
@@ -335,7 +339,7 @@ def write_sources(out: Path) -> None:
              "Runs (predictions read):", *(f"  {r}" for r in runs), "",
              "Input files:", *(f"  {p}" for p in inputs), "",
              "Files:",
-             "  tables.docx           Tables 1-4, Figures 1-2",
+             "  tables.docx           Tables 1-5, Figures 1-2",
              "  supplementary.docx    Supplementary Tables 1-16, Figures 1-3",
              "  <item>.csv            the numbers behind each table and figure, full precision",
              "  *_tests.csv           the paired t-tests behind a table's asterisks",

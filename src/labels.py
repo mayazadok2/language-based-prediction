@@ -50,6 +50,9 @@ RUNS = {
     # experiments/05_main.sh: embedding and cognitive models, main tasks
     "main_irap": "main_irap",
     "main_wrap": "main_wrap",
+    # experiments/05_main.sh: the demographics-only reference (Table 5)
+    "demographics_irap": "demographics_irap",
+    "demographics_wrap": "demographics_wrap",
     # experiments/06_top_down.sh
     "top_down_irap": "top_down_irap",
     "top_down_wrap": "top_down_wrap",
@@ -65,7 +68,7 @@ RUNS = {
     "regional_top_down_irap": "regional_top_down_irap",
     "regional_top_down_wrap": "regional_top_down_wrap",
 }
-PHASES = ("embedding", "cognitive", "top_down")
+PHASES = ("embedding", "cognitive", "top_down", "demographics")
 PREDICTIONS = "{phase}_predictions.csv"
 #: Columns of every predictions file (plus the cohort's key column:
 #: ``redcap_event_name`` for IRAP, ``VisNo`` for WRAP, and the scan-gap column

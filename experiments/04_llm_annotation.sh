@@ -1,7 +1,7 @@
 #!/bin/bash
 # Experiment 04: annotate the transcripts with the yes/no prompts (Qwen3.5-9B, GPU).
 #
-# Feeds Table 5, Supplementary Tables 11-12 and Supplementary Figure 3 directly,
+# Feeds Table 6, Supplementary Tables 11-12 and Supplementary Figure 3 directly,
 # and, through the top-down features (src/features/top_down.py), every top-down result:
 # Tables 2-4, Figures 1-2, Supplementary Tables 3-10 and 13-16 and
 # Supplementary Figure 1.
