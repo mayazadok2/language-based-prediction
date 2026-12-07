@@ -2,6 +2,7 @@
 ones, each supplementary item under its title and over its legend."""
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION
@@ -32,6 +33,14 @@ def keep(text: str) -> str:
 def sig4(x: float) -> float:
     """Test statistics and q values are reported to four significant figures."""
     return float(f"{x:.4g}")
+
+
+def num(x: float, decimals: int) -> str:
+    """*x* to *decimals* places, unless that would print a nonzero value as all
+    zeros: then to two significant digits (0.000499 -> 0.00050)."""
+    if x != 0 and np.isfinite(x) and round(x, decimals) == 0:
+        return f"{x:.{max(decimals, 1 - int(np.floor(np.log10(abs(x)))))}f}"
+    return f"{x:.{decimals}f}"
 
 
 def p_text(p: float) -> str:
@@ -192,9 +201,9 @@ def score_table(doc, metrics: pd.DataFrame, tests: pd.DataFrame, columns: tuple,
         for cell, c in zip(cells[2:], columns):
             is_best = c == best.get((r["Cohort"], r["task"]))
             marks = "" if is_best else st.stars(q.get((r["Cohort"], r["task"], c), 1.0))
-            write(cell, f"{r[f'{c} {metric}']:.3f}", bold=is_best, sup=marks)
-            write(cell, f"\n[{r[f'{c} {metric} CI low']:.2f},{NBSP}"
-                        f"{r[f'{c} {metric} CI high']:.2f}]", bold=is_best)
+            write(cell, num(r[f'{c} {metric}'], 3), bold=is_best, sup=marks)
+            write(cell, f"\n[{num(r[f'{c} {metric} CI low'], 2)},{NBSP}"
+                        f"{num(r[f'{c} {metric} CI high'], 2)}]", bold=is_best)
     set_widths(t, [0.9, 1.5] + [1.75] * len(columns))
 
 
