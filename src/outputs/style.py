@@ -19,7 +19,7 @@ DISAGREEMENT_COLORS = {
     (True, False, False): "#F78C6B", (False, False, True): "#EF476F",
 }
 #: Figure 2's bars: each model in its "only this model correct" color of Figure 1.
-MODEL_COLORS = {"Random (prior)": "#bdbdbd", "Cog": "#FFD166", "Emb": "#F78C6B",
+MODEL_COLORS = {"Class-size prior": "#bdbdbd", "Cog": "#FFD166", "Emb": "#F78C6B",
                 "Top-down": "#EF476F", "Any positive": "#3a3a3a"}
 #: The prevalence figure's excluded bands.
 SCREEN_SHADE, SCREEN_ALPHA = "#4d4d4d", 0.16

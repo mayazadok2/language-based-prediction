@@ -34,7 +34,7 @@ _BEST = ("Bold indicates the best-performing approach within each row. Asterisks
 _BH = ", with Benjamini-Hochberg FDR correction applied to the {n} comparisons within each task"
 _BH4 = (_BH.format(n="four") + " (the best-performing approach against each of the other four) "
         + _STARS)
-_RANDOM = ("The prior-informed random baseline labelled each test-set observation positive "
+_RANDOM = ("The class-size prior baseline labelled each test-set observation positive "
            "with probability equal to the positive class's prevalence in the task's sample, "
            "drawn independently in each repetition")
 _HARM = ("Cognitive models used the harmonized cognitive features described in Supplementary "
@@ -107,14 +107,14 @@ SUPPLEMENT = {
     "ST9": ("Supplementary Table 9. Pairwise Statistical Comparisons of the Any-Positive "
             "Ensemble and Constituent Models",
             "Paired t-tests behind the asterisks in Table 4. In each task, the best-performing "
-            "approach (bold in Table 4) among the prior-informed random baseline, the three "
+            "approach (bold in Table 4) among the class-size prior baseline, the three "
             "constituent models and the any-positive ensemble was compared with each of the "
             "other four on the per-repetition difference in positive-class F1 across {reps} "
             "MCCV repetitions. " + _TESTS.format(n="four")),
     "ST10": ("Supplementary Table 10. Pairwise Statistical Comparisons for Regional Amyloid "
              "Prediction",
              "Paired t-tests behind the asterisks in Figure 2. In each cohort and regional "
-             "task, the best-performing approach among the prior-informed random baseline, the "
+             "task, the best-performing approach among the class-size prior baseline, the "
              "three constituent models and the any-positive ensemble was compared with each of "
              "the other four on the per-repetition difference in positive-class F1 across "
              "{reps} MCCV repetitions. Each regional task's quartile cut points were computed "

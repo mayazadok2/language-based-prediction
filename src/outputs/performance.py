@@ -4,10 +4,10 @@ model or rule, the mean of a positive-class measure over the MCCV splits with
 its 95% t interval, and paired t-tests of each task's best column against the
 others (Benjamini-Hochberg q within the task).
 
-Columns: Random (prior) (positive with the joined sample's positive share),
+Columns: Class-size prior (positive with the joined sample's positive share),
 Cog, Emb, Top-down, and Any positive (positive when any of the three models
 is). The AUCs rank each model by its probability, Any positive by the maximum
-of the three, and Random (prior) by its own 0/1 draws.
+of the three, and Class-size prior by its own 0/1 draws.
 """
 from dataclasses import dataclass
 
@@ -17,7 +17,7 @@ from src.labels import COG_SHORT, EMB_SHORT, TOP_DOWN_SHORT
 from src.outputs import sources
 from src.outputs import stats as st
 
-RANDOM, ANY = "Random (prior)", "Any positive"
+RANDOM, ANY = "Class-size prior", "Any positive"
 MODELS = (COG_SHORT, EMB_SHORT, TOP_DOWN_SHORT)
 METRIC_NAMES = {"f1": "F1", "precision": "Precision", "recall": "Recall",
                 "auc_roc": "ROC-AUC", "auc_pr": "PR-AUC"}

@@ -13,7 +13,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 KEY = ["fold_id", "obs_id"]
 STARS = ((0.001, "***"), (0.01, "**"), (0.05, "*"))
-#: Seed of the Random (prior) column; each (cohort, task) adds its own hash.
+#: Seed of the Class-size prior column; each (cohort, task) adds its own hash.
 RANDOM_SEED = 0
 
 
@@ -35,7 +35,7 @@ def join_predictions(frames: list[pd.DataFrame], keep_missing_prob: bool = False
 
 
 def random_prior(merged: pd.DataFrame, cohort: str, task: str) -> np.ndarray:
-    """Random (prior): each row of the joined sample positive with probability
+    """Class-size prior: each row of the joined sample positive with probability
     p, the positive share of its unique observations; one draw per (split,
     observation) row, seeded by the cohort and task."""
     p = merged.drop_duplicates("obs_id")["y_true"].astype(int).mean()

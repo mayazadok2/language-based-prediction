@@ -1,4 +1,4 @@
-"""Figure 2 and Supplementary Table 10: positive-class F1 of Random (prior),
+"""Figure 2 and Supplementary Table 10: positive-class F1 of Class-size prior,
 the three models and Any positive on each region's Q1, Median and Q4 task, in
 both cohorts, each region cut in-sample over its own task's rows."""
 from pathlib import Path
