@@ -34,6 +34,7 @@ COHORT_VARIABLES = [
     ("Education, years, mean (SD)", "occup01_edu", "continuous"),
     ("Native speakers, n (%)", ("is_native", "is_native_english"), "binary"),
     ("MMSE, mean (SD)", "mmse_total_score_raw", "continuous"),
+    ("APOE4 carriers, n (%)", "apoe_result", "binary"),
     ("Cognitively impaired, n (%)", "is_impaired", "binary"),
     GAP,
 ]
